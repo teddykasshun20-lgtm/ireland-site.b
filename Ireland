@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="am">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Ireland Travel Agent</title><style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f3f3f3;
+}
+
+header{
+background:#169b62;
+color:white;
+padding:25px;
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#ff883e;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+footer{
+margin-top:40px;
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style><script>
+
+let users=[];
+
+function submitForm(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let country=document.getElementById("country").value;
+let passport=document.getElementById("passport").value;
+
+users.push({name,phone,country,passport});
+
+alert("🎉 Congratulations! Registration successful");
+
+document.getElementById("form").reset();
+
+}
+
+function login(){
+
+let user=document.getElementById("adminUser").value;
+let pass=document.getElementById("adminPass").value;
+
+if(user==="admin" && pass==="1234"){
+
+document.getElementById("login").style.display="none";
+document.getElementById("panel").style.display="block";
+
+showUsers();
+
+}else{
+
+alert("Wrong Login");
+
+}
+
+}
+
+function showUsers(){
+
+let table=document.getElementById("table");
+
+table.innerHTML="";
+
+users.forEach((u)=>{
+
+table.innerHTML+=`
+<tr>
+<td>${u.name}</td>
+<td>${u.phone}</td>
+<td>${u.country}</td>
+<td>${u.passport}</td>
+</tr>
+`;
+
+});
+
+}
+
+</script></head><body><header><h1>🇮🇪 Ireland Travel Agent</h1>
+<p>ወደ Ireland መጓዝ ይፈልጋሉ? አሁን ይመዝገቡ</p></header><div class="container"><div class="card"><h3>Registration</h3><form id="form" onsubmit="event.preventDefault();submitForm();"><input id="name" placeholder="Full Name" required><input id="phone" placeholder="Phone Number" required><input id="country" placeholder="Country"><select id="passport"><option>Passport Yes</option>
+<option>Passport No</option></select><button type="submit">Submit</button>
+
+</form></div><div class="card" id="login"><h3>Admin Login</h3><input id="adminUser" placeholder="Username"><input id="adminPass" type="password" placeholder="Password"><button onclick="login()">Login</button>
+
+</div><div class="card" id="panel" style="display:none;"><h3>Admin Panel</h3><table><tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Country</th>
+<th>Passport</th>
+</tr><tbody id="table"></tbody></table></div></div><footer><p>📞 ለበለጠ መረጃ</p><p>+251 97 555 6663</p><p>Telegram: @NO24D</p></footer></body>
+</html>
